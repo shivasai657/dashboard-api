@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agro Tech Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; background: #e9f5db; color: #333; text-align: center; }
+    h1 { color: #38761d; }
+    .sensor-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.09);
+      margin: 20px auto;
+      max-width: 400px;
+      padding: 20px;
+    }
+    .title { font-size: 1.13em; color: #2d572c; }
+    .value { font-size: 2em; margin-bottom: 3px; }
+    .label { font-size: 1em; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Agro Tech Dashboard</h1>
+  <div class="sensor-card">
+    <div class="title">Soil Moisture</div>
+    <div class="value" id="soilMoisture">--</div>
+    <div class="label">%</div>
+  </div>
+  <div class="sensor-card">
+    <div class="title">Water Level</div>
+    <div class="value" id="waterLevel">--</div>
+    <div class="label">cm</div>
+  </div>
+  <div class="sensor-card">
+    <div class="title">Temperature</div>
+    <div class="value" id="temperature">--</div>
+    <div class="label">°C</div>
+  </div>
+  <div class="sensor-card">
+    <div class="title">Humidity</div>
+    <div class="value" id="humidity">--</div>
+    <div class="label">%</div>
+  </div>
+  <div class="sensor-card">
+    <div class="title">Soil Type</div>
+    <div class="value" id="soilType">--</div>
+  </div>
+  <div class="sensor-card">
+    <div class="title">Crop Type</div>
+    <div class="value" id="cropType">--</div>
+  </div>
+  <script>
+    // Replace the following function with AJAX/WebSocket calls to ESP32 for real data
+    function updateDashboard(data) {
+      document.getElementById('soilMoisture').textContent = data.soilMoisture || '--';
+      document.getElementById('waterLevel').textContent = data.waterLevel || '--';
+      document.getElementById('temperature').textContent = data.temperature || '--';
+      document.getElementById('humidity').textContent = data.humidity || '--';
+      document.getElementById('soilType').textContent = data.soilType || '--';
+      document.getElementById('cropType').textContent = data.cropType || '--';
+    }
+
+    // Simulated data update (replace this with real periodic update)
+    setInterval(function() {
+      // In actual use, fetch these values from the ESP32 using AJAX or WebSocket
+      updateDashboard({
+        soilMoisture: 58,
+        waterLevel: 12,
+        temperature: 29,
+        humidity: 72,
+        soilType: 'Loamy',
+        cropType: 'Wheat'
+      });
+    }, 2000);
+  </script>
+</body>
+</html>
